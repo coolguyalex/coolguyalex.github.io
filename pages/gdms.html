@@ -1,18 +1,103 @@
 ---
-layout: null
+layout: default
+title: GDMS
 permalink: /gdms/
-sitemap: false
+body_class: gdms
+excerpt: "GDMS, the Goblinoid Dungeon Mastering System: random tables for game masters, in your browser. Free, no sign-up, and fully customizable."
 ---
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<title>GDMS</title>
-<!-- goblinoid.com/gdms/ → goblinoid.com/GDMS/ (the app's address is case-sensitive). Keeps #log and other hashes. -->
-<link rel="canonical" href="/GDMS/">
-<meta name="robots" content="noindex">
-<script>location.replace("/GDMS/" + location.search + location.hash);</script>
-<meta http-equiv="refresh" content="0; url=/GDMS/">
-</head>
-<body><p><a href="/GDMS/">Go to GDMS</a></p></body>
-</html>
+{% assign app = '/GDMS/' | relative_url %}
+<!-- goblinoid.com/gdms/#log goes straight to the app's boot log, for testing on other devices -->
+<script>if (/^#(boot)?log$/i.test(location.hash)) location.replace("{{ app }}" + location.hash);</script>
+
+<section class="gdms-hero">
+  <a class="gdms-screen" href="{{ app }}"><img src="{{ '/assets/images/gdms/gdms-logo.jpg' | relative_url }}" alt="The GDMS goblin, a d20 in its eye socket, above the words Goblinoid Dungeon Mastering System" width="400" height="325"></a>
+  <p class="gdms-lead">A storytelling companion for game masters and creatives of all sorts: a little seed of inspiration to get your brain whirring.</p>
+  <a class="gdms-launch" href="{{ app }}">&#9654; Launch GDMS</a>
+  <p class="gdms-small">Free &middot; runs in your browser &middot; works on phones &middot; no sign-up</p>
+</section>
+
+<h2>What it is</h2>
+<p>GDMS is a box of random tables you can roll in one keystroke. The innkeeper needs a name, the bridge needs a reason to be out, the chest needs something in it: roll, read, and keep playing. It gives you a spark when you need one and gets out of the way when you don't.</p>
+<p>It's built in the spirit of classic and OSR games like Shadowdark, Old School Essentials and Maze Rats, and it looks and sounds like a computer from the era those games are nostalgic for.</p>
+
+<figure class="gdms-shot">
+  <img src="{{ '/assets/images/gdms/app-green.jpg' | relative_url }}" alt="GDMS with an NPC rolled: a name, a title, six ability scores, a drive, a flaw and a look" width="1280" height="800" loading="lazy">
+  <figcaption>One roll of the NPC recipe: name, title, ability scores, drive, flaw and look.</figcaption>
+</figure>
+
+<h2>How it works</h2>
+<ol class="gdms-steps">
+  <li><b>Pick a category.</b> Encounters, NPCs, Dungeon, Town, Items, Weather and more.</li>
+  <li><b>Roll.</b> Press Enter or a number key, tap, or click the goblin in the corner.</li>
+  <li><b>Use it.</b> Pin the keepers to your Board. Step back through History to find something from earlier. Nothing is lost.</li>
+</ol>
+
+<h3>Three kinds of table</h3>
+<dl class="gdms-kinds">
+  <dt>Tables</dt>
+  <dd>A list of entries, rolled like a die. Thirty swamp encounters is a d30.</dd>
+  <dt>Recipes</dt>
+  <dd>Several tables rolled together into one result. A dungeon name rolls a place, a descriptor and a thing: <i>The Ruins of the Monstrous Elephant</i>. An NPC makes twelve rolls at once.</dd>
+  <dt>Memory tables</dt>
+  <dd>Tables that remember where they left off. The weather drifts from one day to the next instead of leaping from blizzard to heatwave.</dd>
+</dl>
+
+<div class="gdms-split">
+  <div>
+    <h3>Made for the keyboard, fine on a phone</h3>
+    <p>Every action has a key: number keys pick and roll, P pins, H opens history, O opens options, and the numpad works too. On a phone the same controls become buttons along the bottom, and the layout trims itself down to the result.</p>
+    <p class="gdms-stats"><b>13</b> categories &middot; <b>81</b> tables &middot; <b>19</b> recipes &middot; <b>4</b> memory tables &middot; <b>6,836</b> entries in the core pack</p>
+  </div>
+  <img class="gdms-phone" src="{{ '/assets/images/gdms/phone.jpg' | relative_url }}" alt="GDMS on a phone, showing a swamp encounter" width="390" height="844" loading="lazy">
+</div>
+
+<h2>Make it yours</h2>
+
+<h3>Look and sound</h3>
+<div class="gdms-gallery">
+  <figure><img src="{{ '/assets/images/gdms/app-amber.jpg' | relative_url }}" alt="GDMS in the Amber theme" width="1280" height="800" loading="lazy"><figcaption>Amber, control panel</figcaption></figure>
+  <figure><img src="{{ '/assets/images/gdms/app-notebook.jpg' | relative_url }}" alt="GDMS in the Notebook theme" width="1280" height="800" loading="lazy"><figcaption>Notebook, minimal</figcaption></figure>
+  <figure><img src="{{ '/assets/images/gdms/app-95.jpg' | relative_url }}" alt="GDMS in the 95th window theme" width="1280" height="800" loading="lazy"><figcaption>95th window</figcaption></figure>
+</div>
+<ul class="gdms-opts">
+  <li><b>11 themes:</b> GDMS green, Amber, P4 white, 8-bit blue, Cabinet, Imperial, Brutalist, Blue Book, Notebook, 95th window and Vanilla.</li>
+  <li><b>3 layouts:</b> Minimal shows just the result. Control panel adds the menus. Battle station puts history and your Board on screen too.</li>
+  <li><b>Fonts and screen:</b> five fonts, plus CRT scanlines and glow, light or full.</li>
+  <li><b>Rolls:</b> results type out, scramble into place, or appear instantly. The dice can tumble or not.</li>
+  <li><b>7 sound themes:</b> Classic tabletop, Scholar, Sci-fi, PC speaker, FM weirdness, Modular droid and Plucked strings, with a volume control.</li>
+  <li><b>Start-up and screen saver:</b> the full boot and title screen, the title screen only, or straight in. A screen saver rolls random tables while you're away.</li>
+</ul>
+<p>Settings are saved in your browser, on your device.</p>
+
+<h3>Your own tables</h3>
+<p>Every table in GDMS is a plain text file you can open in any editor. A <b>pack</b> is a folder. Each folder inside it is a category, and each file is a table.</p>
+<pre class="gdms-code">MyPack/
+  Encounters/
+    swamp.csv        <span>a table</span>
+  NPCs/
+    npc.json         <span>a recipe</span>
+    _jobs.csv        <span>starts with _ so it's hidden from the menu</span></pre>
+
+<p>A table is one entry per line. Put a number and a comma in front of an entry to make it more likely:</p>
+<pre class="gdms-code">A hut on spindly stilts; smoke rises from its chimney
+3,Will-o'-wisps bob over deep water, beckoning
+# lines starting with # are notes to yourself</pre>
+
+<p>A recipe is a short file that names the tables to roll and how to put the results together:</p>
+<pre class="gdms-code">{
+  "type": "recipe",
+  "title": "dungeonName",
+  "parts": [
+    {"label": "place",      "roll": "place.csv"},
+    {"label": "descriptor", "roll": "descriptor.csv"},
+    {"label": "thing",      "roll": "thing.csv"}
+  ],
+  "format": "The {place} {descriptor} {thing}"
+}</pre>
+<p>Parts can also be left to chance (roll this only some of the time), repeated (roll it two to four times), and borrowed from any other category, so one table of names can serve every recipe that needs one.</p>
+<p class="gdms-note">The web edition runs the core pack. To roll your own pack in it today, get the source from <a href="https://github.com/coolguyalex/GDMS/tree/web" target="_blank" rel="noopener noreferrer">GitHub</a> and build it with your folder. It's the same format GDMS Pocket reads from its SD card.</p>
+
+<h2>Free, and yours</h2>
+<p>No account, no ads, no tracking. Your history, pins and settings stay in your browser. GDMS is made by Alexander Sousa in Providence, Rhode Island. If it earns a place at your table, you can support it on <a href="https://ko-fi.com/goblinoidworkshop" target="_blank" rel="noopener noreferrer">Ko-fi</a>.</p>
+
+<p class="gdms-cta"><a class="gdms-launch" href="{{ app }}">&#9654; Launch GDMS</a></p>
