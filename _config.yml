@@ -1,9 +1,11 @@
 title: Goblinoid
 description: Creative worlds, music, and games
-# Use GitHub Pages–built-in Jekyll; no plugins required
+# GitHub Pages built-in Jekyll; jekyll-seo-tag is on its allowed list
 theme: minima  # gives you sane defaults; we’ll still use our own layout/css
 # Nice URLs (no .html)
 permalink: /:categories/:title/
 # Make sure assets paths resolve
 baseurl: ""    # leave empty for user site; set to "/repo-name" for project sites
-url: "https://coolguyalex.github.io"  # replace with your username (or custom domain later)
+url: "https://goblinoid.com"
+plugins:
+  - jekyll-seo-tag
