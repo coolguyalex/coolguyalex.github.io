@@ -22,13 +22,18 @@ body_class: home
   </div>
 </div>
 
-<div class="electronavigator-feature">
-  <a href="{{ '/cyberdeck/' | relative_url }}"><img src="{{ '/assets/images/electronavigator/electronavigator-hero.png' | relative_url }}" alt="Goblinoid Electronavigator cyberdeck"></a>
+<div class="proj-feature">
+  <a href="{{ '/cyberdeck/' | relative_url }}">
+    <picture>
+      <source type="image/webp" srcset="{{ '/assets/images/electronavigator/web/goblin-banner-480.webp' | relative_url }}">
+      <img src="{{ '/assets/images/electronavigator/web/goblin-banner-480.jpg' | relative_url }}" alt="The Electronavigator cyberdeck with a goblin face on its screen" width="150" height="200" loading="lazy">
+    </picture>
+  </a>
   <div>
-    <p class="eyebrow">New project // cyberdeck</p>
+    <p class="proj-eyebrow">New project // cyberdeck</p>
     <h3>Goblinoid Electronavigator</h3>
-    <p>A one-handed, modular Raspberry Pi computer for Linux, sound, retro games, AI, and field experiments.</p>
-    <div class="links"><a href="{{ '/cyberdeck/' | relative_url }}">▶ Enter the build</a></div>
+    <p>A one-handed Linux computer you can build yourself, with screw-on radio modules. Parts, steps and field photos.</p>
+    <div class="links"><a href="{{ '/cyberdeck/' | relative_url }}">&#9654; Enter the build</a></div>
   </div>
 </div>
 
