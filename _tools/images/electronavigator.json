@@ -1,0 +1,16 @@
+{
+  "source_dir": "assets/images/electronavigator",
+  "images": {
+    "goblin-banner":   { "src": "Final/IMG_4631-retouched.jpg" },
+    "neofetch":        { "src": "Final/IMG_4630-retouched.jpg" },
+    "space-invaders":  { "src": "Final/IMG_4635-retouched.jpg" },
+    "spiderman":       { "src": "Final/IMG_4636-retouched.jpg" },
+    "ribbon-harness":  { "src": "web/IMG_4627-web.jpg", "webp": 70 },
+    "ribbon-side":     { "src": "web/IMG_4628-web.jpg", "webp": 70 },
+    "module-edge":     { "src": "web/IMG_4638-web.jpg", "webp": 70 },
+    "module-back":     { "src": "web/IMG_4639-web.jpg", "webp": 70 },
+    "port-side":       { "src": "web/IMG_4640-web.jpg", "webp": 70 },
+    "port-end":        { "src": "web/IMG_4641-web.jpg", "webp": 70 },
+    "in-orbit":        { "src": "Final/electronavigator-in-orbit.jpg", "blur": [[0.532, 0.616, 0.562, 0.632]] }
+  }
+}
