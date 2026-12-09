@@ -48,7 +48,7 @@ capabilities:
       - title: "Music in your pocket"
         why: "An audio board with a good mic and a speaker, for recording, synths and voice notes."
         tools: [WM8960 audio HAT]
-        status: planned
+        status: working
       - title: "Write your own tools"
         why: "Python, shell scripts and a real terminal. The goblin login banner and the night-mode filter on this deck started as small scripts."
         tools: [Python, bash, picom shader]
@@ -96,7 +96,7 @@ modules:
       text: "Adafruit LoRa Radio Bonnet (#4074) with a tiny OLED screen and three buttons, a uFL-to-SMA pigtail and a 915 MHz whip antenna."
       image: module-back
       alt: "The deck lying face down with the rainbow ribbon folded over its back, joining the Pi to the radio module and its long antenna"
-    - { title: "Audio: mic and speaker", status: planned, text: "WM8960 audio HAT. Its maker only supports Raspberry Pi OS." }
+    - { title: "Audio: mic and speaker", status: working, status_label: "Tested, working", text: "WM8960 audio HAT. Its maker only lists Raspberry Pi OS, but it has been proven to work here." }
     - { title: "RF explorer", status: planned, text: "A Flipper-Zero-style module for remotes, tags and sub-GHz signals." }
     - { title: "Camera", status: planned, text: "Uses the Pi's camera (CSI) port, so no GPIO pins are spent." }
     - { title: "Microcontroller sidecar", status: planned, text: "An RP2040 or ESP32 that collects data and hands it to the deck." }
@@ -109,8 +109,8 @@ modules:
   gpio:
     - { part: "PiSugar 3 Plus", pins: "Pogo pins under the Pi. I²C addresses 0x57 and 0x68", status: working }
     - { part: "LoRa bonnet", pins: "SPI0 (GPIO 9, 10, 11), CE1 (7), reset 25, DIO 22, 23, 24, OLED on I²C with reset 4, buttons 5, 6, 12", status: working }
-    - { part: "30 mm fan", pins: "5 V and ground", status: in-progress }
-    - { part: "WM8960 audio HAT", pins: "I²S (GPIO 18, 19, 20, 21), I²C, button 17", status: planned }
+    - { part: "30 mm fan", pins: "5 V and ground", status: working }
+    - { part: "WM8960 audio HAT", pins: "I²S (GPIO 18, 19, 20, 21), I²C, button 17", status: working }
     - { part: "Free so far", pins: "GPIO 0 and 1 (normally reserved for HAT ID), 8, 13, 14 and 15 (serial port is on), 16, 26, 27" }
 
 gallery:
@@ -145,11 +145,11 @@ bom:
         - { qty: 1, part: "Offset plate (printed)", why: "Keeps the two 90° HDMI adapters from colliding.", status: working }
         - { qty: 2, part: "Flat double-90° USB-C cable", why: "One for the screen, one for the keyboard.", status: working }
         - { qty: 2, part: "90° USB-A to USB-C adapter", why: "Turns each cable back into the case.", status: working }
-        - { qty: 1, part: "30 mm 5 V fan", why: "Moves air over the heatsink.", status: in-progress }
-        - { qty: 1, part: "90° stacking GPIO header", why: "Powers the fan and still leaves pins for modules.", status: in-progress }
+        - { qty: 1, part: "30 mm 5 V fan", why: "Moves air over the heatsink.", status: working }
+        - { qty: 1, part: "90° stacking GPIO header", why: "Powers the fan and still leaves pins for modules.", status: working }
         - { qty: 1, part: "Standoffs, about 8 mm (a set)", why: "Hold the screen above the Pi.", status: working }
         - { qty: 1, part: "Screws and Ø3.5 heat-set inserts for M2.5 (counts to come)", why: "Close the case and hold modules.", status: working }
-        - { qty: 1, part: "3D printed case", why: "Two halves. See print files below.", status: working }
+        - { qty: 1, part: "3D printed case", why: "Two halves. The split is still being finished; see print files below.", status: in-progress }
     - name: LoRa module
       items:
         - { qty: 1, part: "Adafruit LoRa Radio Bonnet with OLED, 915 MHz (#4074)", why: "The radio, with a screen and buttons.", price: 40, status: working, links: [ { label: Jameco, url: "https://www.jameco.com/z/4074-Adafruit-Industries-Adafruit-Lora-Radio-Bonnet-with-Oled-Rfm95W-915MHz-Radiofruit_2516599.html" } ] }
@@ -160,24 +160,24 @@ bom:
     - name: Optional
       optional: true
       items:
-        - { qty: 1, part: "USB microphone", why: "For voice notes and dictation, until an audio board takes over.", status: working }
+        - { qty: 1, part: "WM8960 audio HAT", why: "Microphone and speaker.", status: working }
+        - { qty: 1, part: "USB microphone", why: "A simpler choice for voice notes if you skip the audio HAT.", status: working }
 
-print_intro: "Print the fit-test corner first. If the lap joint is too tight or too loose, adjust the 1.1 / 0.95 mm offsets in the CAD."
+print_intro: "The files are not published yet. The case split and lap joint are not finished, and the power button pins still need work."
 print_files:   # add "file: /assets/files/electronavigator/NAME.stl" to show a download button
-  - { name: "Fit-test corner", note: "About 18 × 18 × 6 mm per piece. Print this first.", file: "" }
-  - { name: "Back half", note: "27 mm tall. Print back-down.", file: "" }
-  - { name: "Front half", note: "11 mm tall. Print face-down.", file: "" }
+  - { name: "Back half", note: "Split still being finished.", file: "" }
+  - { name: "Front half", note: "Split still being finished.", file: "" }
   - { name: "LoRa module case", note: "Holds the radio bonnet beside the deck.", file: "" }
 
 steps_note: "This is a first draft of the build order. Steps marked \"being checked\" still need to be confirmed on the real deck."
 steps:   # optional per step: image, alt, time, check, safety
-  - { title: "Print the fit-test corner, then both case halves", parts: "Case files, filament", why: "A tiny test saves you from reprinting a whole case." }
+  - { title: "Print both case halves", parts: "Case files, filament", why: "Everything else mounts inside them.", check: "The case split and lap joint are not final." }
   - { title: "Flash the card", parts: "microSD card, a computer", why: "Raspberry Pi Imager writes Raspberry Pi OS Lite (64-bit, Debian 13) and sets your hostname, user, SSH and Wi-Fi before first boot." }
   - { title: "Seat the PiSugar under the Pi and connect its battery", parts: "Pi, PiSugar 3 Plus", why: "Its spring pins touch pads under the Pi, so no wires and no GPIO." }
-  - { title: "Fit the stacking header and the fan", parts: "90° header, 30 mm fan", why: "Air over the heatsink keeps a closed case cooler.", check: "Fan fitting is being checked." }
+  - { title: "Fit the stacking header and the fan", parts: "90° header, 30 mm fan", why: "Air over the heatsink keeps a closed case cooler." }
   - { title: "Mount the screen and run the HDMI ribbon", parts: "Display, standoffs, HDMI adapters, offset plate", why: "The offset plate gives the two 90° adapters room." }
   - { title: "Connect screen and keyboard", parts: "2 flat USB-C cables, 2 USB-A adapters", why: "Flat, right-angle ends are what let the cables fold into the case." }
-  - { title: "Close the case", parts: "Both halves, screws", why: "The split sits between the two rows of ears.", check: "Screw count and order are being checked." }
+  - { title: "Close the case", parts: "Both halves, screws", why: "The split is planned to sit between the two rows of ears.", check: "Case split, power button pins, screw count and order." }
   - { title: "First boot and software setup", parts: "Charged deck, Wi-Fi", why: "Do this before adding modules, so any fault is easier to find. Commands are in the Software section.", link: "#software" }
   - { title: "Add the LoRa module", parts: "Bonnet, pigtail, antenna, ribbon, module case, M2.5 × 20 screw", why: "Bonnet into its box, pigtail to the SMA hole, antenna on, ribbon to the GPIO, then screw it between a pair of ears. Shut down fully, PiSugar too, before plugging the ribbon in.", safety: "Never start meshtasticd or transmit without the antenna attached. Do not unplug the small uFL connector more than you must: it is rated for about 30 connections." }
   - { title: "Check everything", parts: "Your thumbs", why: "Battery shows in the status bar, touch lands where you tap, and the keyboard backlight works." }
@@ -231,17 +231,20 @@ notes:
   - { problem: "A broken desktop could restart forever at boot.", fix: "The login file runs startx, not exec startx, so a failure leaves you at a shell." }
   - { problem: "The screen sits rotated inside the case.", fix: "The desktop, touch and text console are each rotated in software." }
   - { problem: "uFL antenna connectors wear out after about 30 connections.", fix: "Take the module off without unplugging it." }
-  - { problem: "Modules need to hold on without extra screws.", fix: "The case splits between the two rows of ears, so one screw closes the case and holds a module." }
+  - { problem: "Modules need to hold on without extra screws.", fix: "Plan the case split between the two rows of ears, so one screw can close the case and hold a module. Still being finished." }
 
 support:
   disclosure: "Some links earn the workshop a small cut at no cost to you. It buys more parts for student projects."
   tip_url: ""        # Ko-fi or GitHub Sponsors
   tip_label: "Support the workshop"
+  kit_url: ""        # kit mailed to you, to assemble yourself
+  assembled_url: ""  # fully assembled deck
   kit_form_action: ""  # a Formspree URL made just for kit interest
   printables_url: ""
   workshop_url: ""
 
 changelog:
+  - { date: "2026-12-08", text: "Audio HAT and fan confirmed working." }
   - { date: "2026-12", text: "LoRa module mounted on the side of the deck." }
-  - { date: "2026-11-30", text: "Case shape finished and split into two lap-jointed halves." }
+  - { date: "2026-11-30", text: "New case shape drawn. Its split is still being finished." }
   - { date: "2026-11-17", text: "Thumb keyboard arrived and worked over USB." }

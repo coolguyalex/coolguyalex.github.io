@@ -1,11 +1,13 @@
 {%- assign s = p.support -%}
-{%- capture links -%}{{ s.tip_url }}{{ s.kit_form_action }}{{ s.printables_url }}{{ s.workshop_url }}{%- endcapture -%}
+{%- capture links -%}{{ s.tip_url }}{{ s.kit_form_action }}{{ s.printables_url }}{{ s.workshop_url }}{{ s.kit_url }}{{ s.assembled_url }}{%- endcapture -%}
 {% if links != "" %}
 <section id="support" class="proj-section">
   <p class="proj-eyebrow">Support</p>
   <h2>Keep the workshop running</h2>
   <p>The guide is free and complete.</p>
   <p class="proj-actions">
+    {% if s.kit_url and s.kit_url != "" %}<a class="proj-button" href="{{ s.kit_url }}" rel="noopener">Get the kit</a>{% endif %}
+    {% if s.assembled_url and s.assembled_url != "" %}<a class="proj-button" href="{{ s.assembled_url }}" rel="noopener">Buy one assembled</a>{% endif %}
     {% if s.tip_url != "" %}<a class="proj-button" href="{{ s.tip_url }}" rel="noopener">{{ s.tip_label }}</a>{% endif %}
     {% if s.printables_url != "" %}<a class="proj-button proj-button--ghost" href="{{ s.printables_url }}" rel="noopener">Print files on Printables</a>{% endif %}
     {% if s.workshop_url != "" %}<a class="proj-button proj-button--ghost" href="{{ s.workshop_url }}">Build workshops</a>{% endif %}
