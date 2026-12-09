@@ -1,0 +1,14 @@
+# Camera originals carry GPS location. Never commit them.
+assets/images/**/IMG_*
+assets/images/**/img_*
+# Working copies; only the script's output in web/ is published
+assets/images/electronavigator/Final/
+assets/images/electronavigator/retouched/
+assets/images/electronavigator/edited/
+assets/images/electronavigator/electronavigator-hero.png
+# Local planning notes (they mention network addresses)
+_planning/
+# Jekyll build output
+_site/
+.jekyll-cache/
+Gemfile.lock
