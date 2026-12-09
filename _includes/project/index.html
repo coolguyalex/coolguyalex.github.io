@@ -1,0 +1,9 @@
+<nav class="proj-index" aria-label="Sections">
+  <ul>
+    {% if p.capabilities %}<li><a href="#capabilities">Capabilities</a></li>{% endif %}
+    {% if p.modules %}<li><a href="#modules">Modules</a></li>{% endif %}
+    {% if p.gallery %}<li><a href="#gallery">Field log</a></li>{% endif %}
+    {% if p.bom or p.steps %}<li><a href="#build">Build</a></li>{% endif %}
+    {% if p.notes %}<li><a href="#notes">Notes</a></li>{% endif %}
+  </ul>
+</nav>

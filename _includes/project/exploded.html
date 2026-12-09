@@ -1,0 +1,9 @@
+{%- comment -%} Static picture for now. The 3D viewer (plan section 9) goes here when the model exists. {%- endcomment -%}
+<section id="exploded" class="proj-section">
+  <p class="proj-eyebrow">Exploded view</p>
+  <h2>What is inside</h2>
+  <figure class="proj-plate">
+    {% include project/figure.html name=p.exploded.fallback alt=p.exploded.alt sizes="(min-width: 900px) 850px, calc(100vw - 64px)" %}
+    <figcaption>{{ p.exploded.note }}</figcaption>
+  </figure>
+</section>

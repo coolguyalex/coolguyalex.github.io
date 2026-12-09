@@ -1,0 +1,33 @@
+---
+layout: default
+---
+{%- assign p = site.data.projects[page.project] -%}
+<article class="proj">
+  {% include project/hero.html %}
+  {% include project/index.html %}
+  {% if p.capabilities %}{% include project/capabilities.html %}{% endif %}
+  {% if p.modules %}{% include project/modules.html %}{% endif %}
+  {% if p.gallery %}{% include project/gallery.html %}{% endif %}
+  {% if p.bom or p.steps or p.software %}
+  <section id="build" class="proj-section">
+    <p class="proj-eyebrow">Build guide</p>
+    <h2>Build one</h2>
+    {% if p.before_you_start %}
+    <dl class="proj-facts">
+      {% for f in p.before_you_start %}<div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>{% endfor %}
+    </dl>
+    {% endif %}
+    {% if p.bom %}{% include project/bom.html %}{% endif %}
+    {% if p.print_files and p.print_files.size > 0 %}{% include project/print-files.html %}{% endif %}
+    {% if p.steps %}{% include project/steps.html %}{% endif %}
+    {% if p.software %}{% include project/software.html %}{% endif %}
+  </section>
+  {% endif %}
+  {% if p.plates %}{% include project/plates.html %}{% endif %}
+  {% if p.exploded %}{% include project/exploded.html %}{% endif %}
+  {% if p.notes %}{% include project/notes.html %}{% endif %}
+  {% include project/support.html %}
+  {% if p.changelog %}{% include project/changelog.html %}{% endif %}
+  <p class="proj-updated">Last updated {{ p.updated }}</p>
+</article>
+<script src="{{ '/assets/js/project.js' | relative_url }}" defer></script>

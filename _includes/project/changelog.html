@@ -1,0 +1,12 @@
+<section id="log" class="proj-section">
+  <p class="proj-eyebrow">Revision log</p>
+  <h2>What changed</h2>
+  <ul class="proj-log">
+    {% for c in p.changelog limit: 5 %}<li><time>{{ c.date }}</time> {{ c.text }}</li>{% endfor %}
+  </ul>
+  {% if p.changelog.size > 5 %}
+  <details><summary>Full log</summary>
+    <ul class="proj-log">{% for c in p.changelog offset: 5 %}<li><time>{{ c.date }}</time> {{ c.text }}</li>{% endfor %}</ul>
+  </details>
+  {% endif %}
+</section>

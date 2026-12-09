@@ -1,0 +1,247 @@
+# Everything on /cyberdeck/ comes from this file. Delete a block and its section disappears.
+# Status values: working | in-progress | planned
+slug: electronavigator
+title: Electronavigator
+eyebrow: "Goblinoid // field notes // project 07"
+lead: >-
+  A one-handed Linux computer you can build yourself, with no soldering. A Raspberry Pi,
+  a square screen, a thumb keyboard and a battery in a 3D-printed shell, with screw-on
+  modules for radios, sound and sensors.
+updated: "2026-12-08"
+software_repo: ""   # set to the public repo URL to show a link
+
+hero:
+  image: goblin-banner
+  alt: "The Electronavigator standing on a green cutting mat, a pixel-art goblin face on its square screen, thumb keyboard below and the radio module on its right side"
+  fig: "FIG. 01: field unit, rev. 1, with LoRa module. The login banner counts every hour the deck has been switched on."
+
+specs:
+  - { label: Size, value: "107.3 × 170.1 × 36 mm" }
+  - { label: Brain, value: "Raspberry Pi 4B, 4 GB" }
+  - { label: Screen, value: "4″ 720 × 720 touch" }
+  - { label: Battery, value: "5000 mAh" }
+  - { label: System, value: "Debian 13 + i3" }
+  - { label: Assembly, value: "No soldering" }
+  - { label: Logged use, value: "227.9 h" }
+
+capabilities:
+  - group: learn
+    title: Learn
+    blurb: "How computers actually work."
+    items:
+      - title: "Your home computer, from anywhere"
+        why: "SSH gives you a command line on another machine. Tailscale puts your devices on one private network, so the deck can reach your home server from a café or a field. mosh and tmux keep the session alive when Wi-Fi drops."
+        tools: [SSH, Tailscale, mosh, tmux]
+        status: working
+      - title: "Linux with nothing hidden"
+        why: "No desktop at boot: the deck starts at a console, then a tiling window manager. Every setting is a text file you can read, break and fix."
+        tools: [Debian 13, i3, Alacritty]
+        status: working
+      - title: "Its own setup is a lesson"
+        why: "One script rebuilds the whole deck on a fresh card. Writing a script like it shows how a real system is put together."
+        tools: [bash, apt, dotfiles]
+        status: working
+  - group: create
+    title: Create
+    blurb: "Make sounds, code and art."
+    items:
+      - title: "Music in your pocket"
+        why: "An audio board with a good mic and a speaker, for recording, synths and voice notes."
+        tools: [WM8960 audio HAT]
+        status: planned
+      - title: "Write your own tools"
+        why: "Python, shell scripts and a real terminal. The goblin login banner and the night-mode filter on this deck started as small scripts."
+        tools: [Python, bash, picom shader]
+        status: working
+  - group: explore
+    title: Explore
+    blurb: "Go further, play further."
+    items:
+      - title: "Talk without a phone network"
+        why: "LoRa radio sends short messages over kilometres, hopping between other Meshtastic radios. No SIM, no internet."
+        tools: [LoRa 915 MHz, Meshtastic]
+        status: in-progress
+        status_label: "Radio built, Meshtastic in progress"
+      - title: "Classic consoles"
+        why: "RetroArch runs old console games on the little square screen. Use your own game backups and BIOS dumps."
+        tools: [RetroArch]
+        status: working
+      - title: "Native games and PC streaming"
+        why: "NetHack, Descent, Tux Racer and Doom on the deck, and Moonlight to stream games from a gaming PC. Freedoom, shareware Descent and NetHack are free."
+        tools: [NetHack, Descent, Tux Racer, Doom, Moonlight]
+        status: in-progress
+  - group: experiment
+    title: Experiment
+    blurb: "Add whatever you can imagine."
+    items:
+      - title: "A HAT can become a module"
+        why: "Boards made for the Pi's 40-pin header can ride on the side: print a box and run a ribbon cable. The LoRa radio is the first."
+        tools: [40-pin GPIO, 3D printing]
+        status: working
+      - title: "Explore the radio world"
+        why: "A Flipper-Zero-style module for reading the signals around you: remotes, tags, sub-GHz radio."
+        tools: [RF module]
+        status: planned
+      - title: "Sensors and microcontrollers"
+        why: "A temperature sensor, a magnetometer or a whole ESP32. Ideas: Wi-Fi signal heat maps, magnetic field maps, a camera on the CSI port."
+        tools: [ESP32, RP2040, camera]
+        status: planned
+
+modules:
+  intro: "The case has matching screw ears on its sides. A module is a small printed box that sits between a pair of ears. One M2.5 × 20 screw goes through ear, module, ear. A 40-pin ribbon cable carries power and data from the Pi."
+  items:
+    - title: "LoRa / Meshtastic radio"
+      status: working
+      status_label: "Hardware working"
+      text: "Adafruit LoRa Radio Bonnet (#4074) with a tiny OLED screen and three buttons, a uFL-to-SMA pigtail and a 915 MHz whip antenna."
+      image: module-back
+      alt: "The deck lying face down with the rainbow ribbon folded over its back, joining the Pi to the radio module and its long antenna"
+    - { title: "Audio: mic and speaker", status: planned, text: "WM8960 audio HAT. Its maker only supports Raspberry Pi OS." }
+    - { title: "RF explorer", status: planned, text: "A Flipper-Zero-style module for remotes, tags and sub-GHz signals." }
+    - { title: "Camera", status: planned, text: "Uses the Pi's camera (CSI) port, so no GPIO pins are spent." }
+    - { title: "Microcontroller sidecar", status: planned, text: "An RP2040 or ESP32 that collects data and hands it to the deck." }
+  make_your_own: "Any Pi HAT or bonnet can become a module: print a box that fits between two ears and run a ribbon cable. Check first that its pins do not clash with what is already used. Sensors and microcontrollers work too, with more thought about wiring and code."
+  ear_spec:
+    - { label: "Ear size", value: "7.7 × 6.6 × 5 mm" }
+    - { label: "Gap between a pair", value: "9 mm" }
+    - { label: "Screw", value: "M2.5 × 20, socket head" }
+    - { label: "Hole pitch", value: "58 mm or 70 mm, depending on the pair" }
+  gpio:
+    - { part: "PiSugar 3 Plus", pins: "Pogo pins under the Pi. I²C addresses 0x57 and 0x68", status: working }
+    - { part: "LoRa bonnet", pins: "SPI0 (GPIO 9, 10, 11), CE1 (7), reset 25, DIO 22, 23, 24, OLED on I²C with reset 4, buttons 5, 6, 12", status: working }
+    - { part: "30 mm fan", pins: "5 V and ground", status: in-progress }
+    - { part: "WM8960 audio HAT", pins: "I²S (GPIO 18, 19, 20, 21), I²C, button 17", status: planned }
+    - { part: "Free so far", pins: "GPIO 0 and 1 (normally reserved for HAT ID), 8, 13, 14 and 15 (serial port is on), 16, 26, 27" }
+
+gallery:
+  - { image: neofetch, fig: "FIG. 02", caption: "Debian 13, i3, 720 × 720.", alt: "Close view of the deck on the cutting mat, its screen showing a system summary with the Debian swirl" }
+  - { image: space-invaders, fig: "FIG. 03", caption: "Field test. One thumb on the keys, one hand on the deck.", alt: "The deck held in one hand outdoors, Space Invaders on screen" }
+  - { image: spiderman, fig: "FIG. 04", caption: "Evening trial beside a lit tree.", alt: "The deck held in one hand in front of a decorated tree, a Spider-Man title screen showing" }
+  - { image: ribbon-harness, fig: "FIG. 05", caption: "Bench setup. The long rainbow ribbon is the test harness.", alt: "Back of the open deck on the mat, a long rainbow ribbon cable looping from the Pi's pins to the radio module" }
+  - { image: ribbon-side, fig: "FIG. 06", caption: "Test harness, seen from the port side.", alt: "The deck lying flat with its ports facing the camera and the ribbon cable rising from the pins" }
+  - { image: module-edge, fig: "FIG. 07", caption: "Module and antenna, edge on.", alt: "The deck standing on its edge seen from above, ribbon connector below and antenna extending to the right" }
+  - { image: port-side, fig: "FIG. 08", caption: "Side openings in the printed case.", alt: "One long side of the case with its port openings, a hand holding up the ribbon cable" }
+  - { image: port-end, fig: "FIG. 09", caption: "USB and network ports at the end.", alt: "End view of the deck showing USB and Ethernet ports, with the ribbon cable looping behind" }
+  - { image: in-orbit, fig: "FIG. ∞", caption: "Extended range test. Signal held. (Not really. This is an edited picture. Our goblin has not been to space. Yet.)", alt: "Edited joke picture: the deck held up in front of a space station window with Earth outside" }
+
+before_you_start:
+  - { label: Skills, value: "Following steps, using a screwdriver, typing commands. No soldering of wires." }
+  - { label: Tools, value: "M2.5 driver, a 3D printer or print service, and a computer with Raspberry Pi Imager." }
+  - { label: Inserts, value: "The case takes heat-set inserts. They are pressed in with a hot soldering iron or an insert tool." }
+  - { label: Time and difficulty, value: "Not timed yet." }
+
+bom:
+  price_checked: "2026-12-08"
+  note: "US prices before shipping and tax. Memory shortages have been moving Raspberry Pi prices, so check before you order."
+  groups:
+    - name: Base deck
+      items:
+        - { qty: 1, part: "Raspberry Pi 4B, 4 GB", why: "Enough power for a terminal, a browser and old games.", price: 100, status: working, links: [ { label: PiShop, url: "https://www.pishop.us/product/raspberry-pi-4-model-b-4gb/" } ] }
+        - { qty: 1, part: "microSD card, 32 GB or larger", why: "Holds the whole system.", status: working }
+        - { qty: 1, part: "PiSugar 3 Plus with 5000 mAh battery", why: "Battery and clock that connect underneath, leaving the GPIO free. Comes with its cable.", status: working, links: [ { label: Tindie, url: "https://www.tindie.com/products/pisugar/pisugar-3-plus-battery-for-raspberry-pi-3b3b4b/" } ] }
+        - { qty: 1, part: "Waveshare 4″ HDMI LCD (C), 720 × 720 touch", why: "Square, sharp and narrow enough to hold.", price: 66, status: working, links: [ { label: Waveshare, url: "https://www.waveshare.com/4inch-hdmi-lcd-c.htm" } ] }
+        - { qty: 1, part: "KeebDeck Basic clone (Made of Waves)", why: "A thumb keyboard that runs QMK, so every key can be remapped.", status: working }
+        - { qty: 1, part: "Adafruit DIY HDMI parts: 90° micro-HDMI, 90° HDMI and ribbon", why: "A full HDMI cable will not fit inside.", status: working }
+        - { qty: 1, part: "Offset plate (printed)", why: "Keeps the two 90° HDMI adapters from colliding.", status: working }
+        - { qty: 2, part: "Flat double-90° USB-C cable", why: "One for the screen, one for the keyboard.", status: working }
+        - { qty: 2, part: "90° USB-A to USB-C adapter", why: "Turns each cable back into the case.", status: working }
+        - { qty: 1, part: "30 mm 5 V fan", why: "Moves air over the heatsink.", status: in-progress }
+        - { qty: 1, part: "90° stacking GPIO header", why: "Powers the fan and still leaves pins for modules.", status: in-progress }
+        - { qty: 1, part: "Standoffs, about 8 mm (a set)", why: "Hold the screen above the Pi.", status: working }
+        - { qty: 1, part: "Screws and Ø3.5 heat-set inserts for M2.5 (counts to come)", why: "Close the case and hold modules.", status: working }
+        - { qty: 1, part: "3D printed case", why: "Two halves. See print files below.", status: working }
+    - name: LoRa module
+      items:
+        - { qty: 1, part: "Adafruit LoRa Radio Bonnet with OLED, 915 MHz (#4074)", why: "The radio, with a screen and buttons.", price: 40, status: working, links: [ { label: Jameco, url: "https://www.jameco.com/z/4074-Adafruit-Industries-Adafruit-Lora-Radio-Bonnet-with-Oled-Rfm95W-915MHz-Radiofruit_2516599.html" } ] }
+        - { qty: 1, part: "uFL to SMA pigtail (Adafruit #851)", why: "Brings the antenna connection out of the box.", status: working }
+        - { qty: 1, part: "915 MHz whip antenna, SMA male", why: "Never run the radio without it.", status: working }
+        - { qty: 1, part: "40-pin ribbon cable", why: "Power and data from the Pi.", status: working }
+        - { qty: 1, part: "3D printed module case", why: "Sits between a pair of ears.", status: working }
+    - name: Optional
+      optional: true
+      items:
+        - { qty: 1, part: "USB microphone", why: "For voice notes and dictation, until an audio board takes over.", status: working }
+
+print_intro: "Print the fit-test corner first. If the lap joint is too tight or too loose, adjust the 1.1 / 0.95 mm offsets in the CAD."
+print_files:   # add "file: /assets/files/electronavigator/NAME.stl" to show a download button
+  - { name: "Fit-test corner", note: "About 18 × 18 × 6 mm per piece. Print this first.", file: "" }
+  - { name: "Back half", note: "27 mm tall. Print back-down.", file: "" }
+  - { name: "Front half", note: "11 mm tall. Print face-down.", file: "" }
+  - { name: "LoRa module case", note: "Holds the radio bonnet beside the deck.", file: "" }
+
+steps_note: "This is a first draft of the build order. Steps marked \"being checked\" still need to be confirmed on the real deck."
+steps:   # optional per step: image, alt, time, check, safety
+  - { title: "Print the fit-test corner, then both case halves", parts: "Case files, filament", why: "A tiny test saves you from reprinting a whole case." }
+  - { title: "Flash the card", parts: "microSD card, a computer", why: "Raspberry Pi Imager writes Raspberry Pi OS Lite (64-bit, Debian 13) and sets your hostname, user, SSH and Wi-Fi before first boot." }
+  - { title: "Seat the PiSugar under the Pi and connect its battery", parts: "Pi, PiSugar 3 Plus", why: "Its spring pins touch pads under the Pi, so no wires and no GPIO." }
+  - { title: "Fit the stacking header and the fan", parts: "90° header, 30 mm fan", why: "Air over the heatsink keeps a closed case cooler.", check: "Fan fitting is being checked." }
+  - { title: "Mount the screen and run the HDMI ribbon", parts: "Display, standoffs, HDMI adapters, offset plate", why: "The offset plate gives the two 90° adapters room." }
+  - { title: "Connect screen and keyboard", parts: "2 flat USB-C cables, 2 USB-A adapters", why: "Flat, right-angle ends are what let the cables fold into the case." }
+  - { title: "Close the case", parts: "Both halves, screws", why: "The split sits between the two rows of ears.", check: "Screw count and order are being checked." }
+  - { title: "First boot and software setup", parts: "Charged deck, Wi-Fi", why: "Do this before adding modules, so any fault is easier to find. Commands are in the Software section.", link: "#software" }
+  - { title: "Add the LoRa module", parts: "Bonnet, pigtail, antenna, ribbon, module case, M2.5 × 20 screw", why: "Bonnet into its box, pigtail to the SMA hole, antenna on, ribbon to the GPIO, then screw it between a pair of ears. Shut down fully, PiSugar too, before plugging the ribbon in.", safety: "Never start meshtasticd or transmit without the antenna attached. Do not unplug the small uFL connector more than you must: it is rated for about 30 connections." }
+  - { title: "Check everything", parts: "Your thumbs", why: "Battery shows in the status bar, touch lands where you tap, and the keyboard backlight works." }
+
+software:
+  intro: "The deck's own rebuild script is not public yet, so these are the main steps by hand. They are taken from that script."
+  stack:
+    - { label: System, value: "Raspberry Pi OS Lite, 64-bit (Debian 13)" }
+    - { label: Window manager, value: "i3, with picom for effects" }
+    - { label: Terminal, value: "Alacritty, tmux" }
+    - { label: Remote, value: "SSH, mosh, Tailscale" }
+    - { label: Monitor and audio, value: "btop, cmus, cava, pulsemixer, espeak-ng" }
+    - { label: Pictures, value: "feh, scrot" }
+    - { label: Games, value: "RetroArch with Game Boy, GBA, NES, SNES, Genesis and PS1 cores" }
+  snippets:
+    - title: "Install the desktop pieces"
+      explain: "A minimal X server and the tools above. Nothing starts a full desktop."
+      code: |
+        sudo apt update
+        sudo apt install xserver-xorg-core xinit x11-xserver-utils xserver-xorg-input-libinput \
+          dbus-x11 i3 i3status i3lock alacritty picom feh scrot btop tmux mosh git i2c-tools \
+          cmus cava pulsemixer espeak-ng alsa-utils pipewire-pulse pulseaudio-utils
+    - title: "Add Tailscale"
+      explain: "Tailscale has its own package source. Follow tailscale.com/download, then sign in."
+      code: |
+        sudo tailscale up
+    - title: "Turn on I²C for the battery"
+      code: |
+        sudo raspi-config nonint do_i2c 0
+    - title: "Start i3 from the console (add to ~/.profile)"
+      explain: "It runs startx without exec. If X fails you land back at a shell, so it cannot loop."
+      code: |
+        if [ -z "$DISPLAY" ] && [ "$(tty)" = /dev/tty1 ] && [ ! -e "$HOME/.no-x" ]; then
+            startx
+        fi
+    - title: "Rotate the screen and touch (~/.xinitrc)"
+      explain: "The screen is mounted sideways. Your output name may differ: run xrandr to see it."
+      code: |
+        xrandr --output HDMI-2 --rotate right
+        xinput set-prop "WaveShare WS170120" "Coordinate Transformation Matrix" 0 1 0 -1 0 1 0 0 1
+        exec i3
+  after: "Console auto-login is set in raspi-config. To rotate the text console too, add fbcon=rotate:1 to the end of the single line in /boot/firmware/cmdline.txt. The battery software comes from the PiSugar documentation."
+  secrets_note: "Some things stay out of a shared setup on purpose: Wi-Fi passwords, Tailscale login state and SSH keys. Publish your config, never your keys."
+
+# plates: []    # six side views, when the photos exist: { image, label, dimension }
+# exploded: {}  # when the 3D file exists: { fallback, alt, note }
+
+notes:
+  - { problem: "The two 90° HDMI adapters hit each other.", fix: "A printed offset plate holds them apart." }
+  - { problem: "Night-mode apps did nothing: the Pi 4 has no gamma control.", fix: "A picom shader warms and dims the picture instead." }
+  - { problem: "A broken desktop could restart forever at boot.", fix: "The login file runs startx, not exec startx, so a failure leaves you at a shell." }
+  - { problem: "The screen sits rotated inside the case.", fix: "The desktop, touch and text console are each rotated in software." }
+  - { problem: "uFL antenna connectors wear out after about 30 connections.", fix: "Take the module off without unplugging it." }
+  - { problem: "Modules need to hold on without extra screws.", fix: "The case splits between the two rows of ears, so one screw closes the case and holds a module." }
+
+support:
+  disclosure: "Some links earn the workshop a small cut at no cost to you. It buys more parts for student projects."
+  tip_url: ""        # Ko-fi or GitHub Sponsors
+  tip_label: "Support the workshop"
+  kit_form_action: ""  # a Formspree URL made just for kit interest
+  printables_url: ""
+  workshop_url: ""
+
+changelog:
+  - { date: "2026-12", text: "LoRa module mounted on the side of the deck." }
+  - { date: "2026-11-30", text: "Case shape finished and split into two lap-jointed halves." }
+  - { date: "2026-11-17", text: "Thumb keyboard arrived and worked over USB." }

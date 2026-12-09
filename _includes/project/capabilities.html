@@ -1,0 +1,22 @@
+<section id="capabilities" class="proj-section">
+  <p class="proj-eyebrow">What it does</p>
+  <h2>Pick a path</h2>
+  <div class="proj-caps" data-tabs>
+    {% for g in p.capabilities %}
+    <div class="proj-cap" id="cap-{{ g.group }}" data-title="{{ g.title }}">
+      <h3>{{ g.title }}</h3>
+      <p class="proj-blurb">{{ g.blurb }}</p>
+      <ul>
+        {% for it in g.items %}
+        <li>
+          <h4>{{ it.title }}</h4>
+          {% include project/status.html status=it.status label=it.status_label %}
+          <p>{{ it.why }}</p>
+          {% if it.tools %}<p class="proj-tools">{{ it.tools | join: ' · ' }}</p>{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+  </div>
+</section>

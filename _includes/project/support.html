@@ -1,0 +1,29 @@
+{%- assign s = p.support -%}
+{%- capture links -%}{{ s.tip_url }}{{ s.kit_form_action }}{{ s.printables_url }}{{ s.workshop_url }}{%- endcapture -%}
+{% if links != "" %}
+<section id="support" class="proj-section">
+  <p class="proj-eyebrow">Support</p>
+  <h2>Keep the workshop running</h2>
+  <p>The guide is free and complete.</p>
+  <p class="proj-actions">
+    {% if s.tip_url != "" %}<a class="proj-button" href="{{ s.tip_url }}" rel="noopener">{{ s.tip_label }}</a>{% endif %}
+    {% if s.printables_url != "" %}<a class="proj-button proj-button--ghost" href="{{ s.printables_url }}" rel="noopener">Print files on Printables</a>{% endif %}
+    {% if s.workshop_url != "" %}<a class="proj-button proj-button--ghost" href="{{ s.workshop_url }}">Build workshops</a>{% endif %}
+  </p>
+  {% if s.kit_form_action != "" %}
+  <form class="proj-panel proj-form" action="{{ s.kit_form_action }}" method="POST">
+    <h3>Want a printed case or a full kit?</h3>
+    <label>Email <input type="email" name="email" autocomplete="email" required></label>
+    <label>I would like
+      <select name="interest">
+        <option>Case only</option>
+        <option>Case and LoRa box</option>
+        <option>Full kit</option>
+      </select>
+    </label>
+    <p class="proj-muted">Your email is sent through Formspree and used only to answer you. Under 18? Ask a parent or guardian to send it.</p>
+    <button class="proj-button">Send</button>
+  </form>
+  {% endif %}
+</section>
+{% endif %}

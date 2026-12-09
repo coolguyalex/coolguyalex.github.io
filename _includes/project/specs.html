@@ -1,0 +1,9 @@
+{%- comment -%} The parts total appears only once every non-optional base part (first group) has a price {%- endcomment -%}
+{%- assign total = 0 -%}{%- assign missing = 0 -%}
+{%- for it in p.bom.groups[0].items -%}
+  {%- if it.price -%}{%- assign line = it.price | times: it.qty -%}{%- assign total = total | plus: line -%}{%- else -%}{%- assign missing = missing | plus: 1 -%}{%- endif -%}
+{%- endfor -%}
+<dl class="proj-specs">
+  {% for s in p.specs %}<div><dt>{{ s.label }}</dt><dd>{{ s.value }}</dd></div>{% endfor %}
+  {% if p.bom and missing == 0 %}<div><dt>Parts</dt><dd>≈ ${{ total }}</dd></div>{% endif %}
+</dl>

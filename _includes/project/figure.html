@@ -1,0 +1,11 @@
+{%- comment -%} include project/figure.html name= alt= sizes= eager= {%- endcomment -%}
+{%- assign meta = site.data.project_images[page.project][include.name] -%}
+{%- if meta -%}
+{%- assign base = '/assets/images/' | append: page.project | append: '/web/' | append: include.name | relative_url -%}
+{%- capture webp -%}{% for w in meta.widths %}{{ base }}-{{ w }}.webp {{ w }}w{% unless forloop.last %}, {% endunless %}{% endfor %}{%- endcapture -%}
+{%- capture jpg -%}{% for w in meta.widths %}{{ base }}-{{ w }}.jpg {{ w }}w{% unless forloop.last %}, {% endunless %}{% endfor %}{%- endcapture -%}
+<picture>
+  <source type="image/webp" srcset="{{ webp }}" sizes="{{ include.sizes | default: '100vw' }}">
+  <img src="{{ base }}-{{ meta.widths[1] | default: meta.widths[0] }}.jpg" srcset="{{ jpg }}" sizes="{{ include.sizes | default: '100vw' }}" width="{{ meta.w }}" height="{{ meta.h }}" alt="{{ include.alt | escape }}" {% if include.eager %}fetchpriority="high"{% else %}loading="lazy" decoding="async"{% endif %}>
+</picture>
+{%- endif -%}

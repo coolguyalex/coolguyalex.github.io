@@ -1,0 +1,8 @@
+<section id="notes" class="proj-section">
+  <p class="proj-eyebrow">Goblin's notes</p>
+  <h2>Lessons from the bench</h2>
+  <p>Building means debugging. These went wrong, or nearly did.</p>
+  <ul class="proj-notes">
+    {% for n in p.notes %}<li><strong>{{ n.problem }}</strong><span>// fix: {{ n.fix }}</span></li>{% endfor %}
+  </ul>
+</section>

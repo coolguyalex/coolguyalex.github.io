@@ -1,0 +1,37 @@
+{%- assign m = p.modules -%}
+<section id="modules" class="proj-section">
+  <p class="proj-eyebrow">Modules</p>
+  <h2>Screw on a new ability</h2>
+  <p>{{ m.intro }}</p>
+  <div class="proj-modules">
+    {% for it in m.items %}
+    <div class="proj-module{% if it.image %} proj-module--wide{% endif %}">
+      {% if it.image %}<div class="proj-plate">{% include project/figure.html name=it.image alt=it.alt sizes="(min-width: 700px) 420px, calc(100vw - 80px)" %}</div>{% endif %}
+      <div>
+        <h3>{{ it.title }}</h3>
+        {% include project/status.html status=it.status label=it.status_label %}
+        <p>{{ it.text }}</p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% if m.make_your_own %}
+  <div class="proj-panel">
+    <h3>Make your own</h3>
+    <p>{{ m.make_your_own }}</p>
+    {% if m.ear_spec %}
+    <h4>Ear spec</h4>
+    <dl class="proj-facts">{% for e in m.ear_spec %}<div><dt>{{ e.label }}</dt><dd>{{ e.value }}</dd></div>{% endfor %}</dl>
+    {% endif %}
+    {% if m.gpio %}
+    <h4>GPIO budget</h4>
+    <table class="proj-table proj-table--stack">
+      <thead><tr><th scope="col">Part</th><th scope="col">Pins (BCM GPIO numbers)</th><th scope="col">Status</th></tr></thead>
+      <tbody>
+        {% for g in m.gpio %}<tr><th scope="row">{{ g.part }}</th><td>{{ g.pins }}</td><td>{% include project/status.html status=g.status %}</td></tr>{% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+  </div>
+  {% endif %}
+</section>

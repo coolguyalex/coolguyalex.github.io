@@ -1,0 +1,3 @@
+{%- if include.status -%}
+<span class="proj-stamp proj-stamp--{{ include.status }}">{{ include.label | default: include.status | replace: '-', ' ' }}</span>
+{%- endif -%}

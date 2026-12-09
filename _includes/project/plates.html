@@ -1,0 +1,12 @@
+<section id="plates" class="proj-section">
+  <p class="proj-eyebrow">Plates</p>
+  <h2>Every side</h2>
+  <div class="proj-plates proj-grid">
+    {% for v in p.plates %}
+    <figure class="proj-plate">
+      {% include project/figure.html name=v.image alt=v.label sizes="(min-width: 700px) 290px, 44vw" %}
+      <figcaption><b>{{ v.label }}</b> {{ v.dimension }}</figcaption>
+    </figure>
+    {% endfor %}
+  </div>
+</section>

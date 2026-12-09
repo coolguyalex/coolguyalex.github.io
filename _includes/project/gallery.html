@@ -1,0 +1,20 @@
+<section id="gallery" class="proj-section">
+  <p class="proj-eyebrow">Field log</p>
+  <h2>The real thing</h2>
+  <div class="proj-gallery proj-grid">
+    {% for g in p.gallery %}
+    {%- assign meta = site.data.project_images[page.project][g.image] -%}
+    <figure class="proj-plate">
+      <a href="{{ '/assets/images/' | append: page.project | append: '/web/' | append: g.image | append: '-' | append: meta.widths.last | append: '.jpg' | relative_url }}" data-lightbox>
+        {% include project/figure.html name=g.image alt=g.alt sizes="(min-width: 700px) 270px, 44vw" %}
+      </a>
+      <figcaption><b>{{ g.fig }}</b> {{ g.caption }}</figcaption>
+    </figure>
+    {% endfor %}
+  </div>
+  <dialog class="proj-lightbox" aria-label="Enlarged photo">
+    <form method="dialog"><button>Close</button></form>
+    <img alt="">
+    <p></p>
+  </dialog>
+</section>

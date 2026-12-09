@@ -1,0 +1,11 @@
+{%- assign ready = p.print_files | where_exp: "f", "f.file != ''" -%}
+<h3 id="print">Print files</h3>
+{% if ready.size == 0 %}<p class="proj-note">Download files are coming soon.</p>{% endif %}
+<p>{{ p.print_intro }}</p>
+<ul class="proj-files">
+  {% for f in p.print_files %}
+  <li><strong>{{ f.name }}</strong> <span>{{ f.note }}</span>
+    {% if f.file and f.file != "" %}<a class="proj-button proj-button--ghost" href="{{ f.file | relative_url }}" download>Download</a>{% endif %}
+  </li>
+  {% endfor %}
+</ul>
