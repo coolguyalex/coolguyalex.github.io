@@ -1,6 +1,6 @@
 <nav class="proj-index" aria-label="Sections">
   <ul>
-    {% if p.capabilities %}<li><a href="#capabilities">Capabilities</a></li>{% endif %}
+    {% if maker %}{% if p.field_unit %}<li><a href="#capabilities">Why this deck</a></li>{% endif %}{% elsif p.capabilities %}<li><a href="#capabilities">Capabilities</a></li>{% endif %}
     {% if p.modules %}<li><a href="#modules">Modules</a></li>{% endif %}
     {% unless maker %}{% if p.gallery %}<li><a href="#gallery">Field log</a></li>{% endif %}{% endunless %}
     {% if p.bom or p.steps %}<li><a href="#build">Build</a></li>{% endif %}

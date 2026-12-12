@@ -1,0 +1,15 @@
+{%- assign fu = p.field_unit -%}
+<section id="capabilities" class="proj-section">
+  <p class="proj-eyebrow">Why this deck</p>
+  <h2>{{ fu.title }}</h2>
+  <p>{{ fu.intro }}</p>
+  <div class="proj-modules">
+    {% for it in fu.points %}<div class="proj-module"><div><h3>{{ it.title }}</h3><p>{{ it.text }}</p></div></div>{% endfor %}
+  </div>
+  <h3>Built for</h3>
+  <table class="proj-table proj-table--stack">
+    <tbody>
+      {% for it in fu.uses %}<tr><th scope="row">{{ it.title }}</th><td>{{ it.text }}</td><td>{% include project/status.html status=it.status label=it.status_label %}</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</section>

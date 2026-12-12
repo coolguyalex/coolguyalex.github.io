@@ -8,10 +8,23 @@ lead: >-
   a square screen, a thumb keyboard and a battery in a 3D-printed shell, with screw-on
   modules for radios, sound and sensors.
 lead_maker: >-
-  Pi 4B in a 107 × 170 × 36 mm printed shell: 4″ 720 × 720 HDMI touch panel, a QMK thumb
-  keyboard over USB and a PiSugar 3 Plus on pogo pins, so the 40-pin header stays free.
-  Debian 13 with i3 and no desktop environment. The header runs by ribbon to screw-on side
-  modules; LoRa/Meshtastic is the first. No soldering.
+  A one-handed Raspberry Pi 4 field unit. The 40-pin header stays free and runs by ribbon to
+  screw-on side modules, so a LoRa radio, an SDR or a data logger goes wherever you carry it.
+  Thumb keyboard, 4″ 720 × 720 touch screen, PiSugar battery, Debian 13 with i3. No soldering.
+
+# Maker version only: replaces the "Pick a path" capability tabs
+field_unit:
+  title: "A field unit, not a desktop"
+  intro: "Built to be carried in one hand to a forest or a summit, with the Pi's pins within reach."
+  points:
+    - { title: "One-handed", text: "107 × 170 × 36 mm. The thumb keyboard sits under a square 720 × 720 screen, so you hold it and type with the same hand." }
+    - { title: "Header kept free", text: "The battery board rides on pogo pins under the Pi, and the fan takes only 5 V and ground from a 90° stacking header. Every other pin goes out by ribbon to the side." }
+    - { title: "Ear mounts", text: "Paired screw ears run down the sides of the case. A module is a printed box between two ears, held by one M2.5 × 20 screw. Spec and pin map below." }
+  uses:
+    - { title: "Off-grid messaging", text: "LoRa radio bonnet on the side, Meshtastic mesh.", status: in-progress, status_label: "Radio built, Meshtastic in progress" }
+    - { title: "SDR", text: "A receiver module for listening from somewhere quiet.", status: planned }
+    - { title: "Portable data logger", text: "An Adalogger or a XIAO Sense on the ribbon, logging out in the field.", status: planned }
+    - { title: "Pocket terminal", text: "SSH into your home network over Tailscale.", status: working }
 updated: "2026-12-08"
 
 # The /cyberdeck/ landing page asks who is reading, then sends them to /students/ or /makers/
@@ -25,7 +38,7 @@ choose:
   maker:
     tag: "Build notes"
     title: "I know Linux and the Pi"
-    text: "Parts, GPIO map, config and the gotchas, without the walkthrough."
+    text: "The field-unit design: module ears, GPIO map, parts and the deck-specific config."
 software_repo: ""   # set to the public repo URL to show a link
 
 hero:
@@ -202,17 +215,19 @@ steps:   # optional per step: image, alt, time, check, safety
   - { title: "Check everything", parts: "Your thumbs", why: "Battery shows in the status bar, touch lands where you tap, and the keyboard backlight works.", maker: "Battery in i3status, touch matrix matches rotation, keyboard backlight on." }
 
 software:
+  intro_maker: "Stock Pi OS Lite 64-bit otherwise. Only the parts specific to this hardware are here."
   intro: "The deck's own rebuild script is not public yet, so these are the main steps by hand. They are taken from that script."
   stack:
     - { label: System, value: "Raspberry Pi OS Lite, 64-bit (Debian 13)" }
     - { label: Window manager, value: "i3, with picom for effects" }
-    - { label: Terminal, value: "Alacritty, tmux" }
-    - { label: Remote, value: "SSH, mosh, Tailscale" }
-    - { label: Monitor and audio, value: "btop, cmus, cava, pulsemixer, espeak-ng" }
-    - { label: Pictures, value: "feh, scrot" }
-    - { label: Games, value: "RetroArch with Game Boy, GBA, NES, SNES, Genesis and PS1 cores" }
+    - { label: Terminal, student_only: true, value: "Alacritty, tmux" }
+    - { label: Remote, student_only: true, value: "SSH, mosh, Tailscale" }
+    - { label: Monitor and audio, student_only: true, value: "btop, cmus, cava, pulsemixer, espeak-ng" }
+    - { label: Pictures, student_only: true, value: "feh, scrot" }
+    - { label: Games, student_only: true, value: "RetroArch with Game Boy, GBA, NES, SNES, Genesis and PS1 cores" }
   snippets:
     - title: "Install the desktop pieces"
+      student_only: true
       explain: "A minimal X server and the tools above. Nothing starts a full desktop."
       code: |
         sudo apt update
@@ -220,6 +235,7 @@ software:
           dbus-x11 i3 i3status i3lock alacritty picom feh scrot btop tmux mosh git i2c-tools \
           cmus cava pulsemixer espeak-ng alsa-utils pipewire-pulse pulseaudio-utils
     - title: "Add Tailscale"
+      student_only: true
       explain: "Tailscale has its own package source. Follow tailscale.com/download, then sign in."
       code: |
         sudo tailscale up

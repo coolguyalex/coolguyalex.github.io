@@ -1,12 +1,12 @@
 {%- assign sw = p.software -%}
 <h3 id="software">Software</h3>
-<p>{{ sw.intro }}</p>
+<p>{% if maker and sw.intro_maker %}{{ sw.intro_maker }}{% else %}{{ sw.intro }}{% endif %}</p>
 {% if p.software_repo and p.software_repo != "" %}<p><a href="{{ p.software_repo }}">Full setup on GitHub</a></p>{% endif %}
-<dl class="proj-facts">{% for s in sw.stack %}<div><dt>{{ s.label }}</dt><dd>{{ s.value }}</dd></div>{% endfor %}</dl>
-{% for s in sw.snippets %}
+<dl class="proj-facts">{% for s in sw.stack %}{% if maker and s.student_only %}{% continue %}{% endif %}<div><dt>{{ s.label }}</dt><dd>{{ s.value }}</dd></div>{% endfor %}</dl>
+{% for s in sw.snippets %}{% if maker and s.student_only %}{% continue %}{% endif %}
 <h4>{{ s.title }}</h4>
 {% if s.explain %}<p>{{ s.explain }}</p>{% endif %}
 <pre class="proj-code"><code>{{ s.code | strip | escape }}</code></pre>
 {% endfor %}
 {% if sw.after %}<p>{{ sw.after }}</p>{% endif %}
-{% if sw.secrets_note %}<p class="proj-safety">{{ sw.secrets_note }}</p>{% endif %}
+{% if sw.secrets_note and maker == false %}<p class="proj-safety">{{ sw.secrets_note }}</p>{% endif %}

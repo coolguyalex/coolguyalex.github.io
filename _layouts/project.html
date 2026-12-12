@@ -9,7 +9,7 @@ layout: default
   {% include project/hero.html %}
   {% include project/index.html %}
   {% if maker %}
-    {% if p.capabilities %}{% include project/capabilities-compact.html %}{% endif %}
+    {% if p.field_unit %}{% include project/field-unit.html %}{% endif %}
     {% if p.modules %}{% include project/modules.html %}{% endif %}
   {% else %}
     {% if p.capabilities %}{% include project/capabilities.html %}{% endif %}
