@@ -6,14 +6,14 @@
 {%- assign total = 0 -%}{%- assign missing = 0 -%}
 <h4>{{ g.name }}</h4>
 <table class="proj-table proj-table--stack">
-  <thead><tr><th scope="col">Qty</th><th scope="col">Part</th><th scope="col">Why this part</th><th scope="col">Est. price each</th><th scope="col">Buy</th></tr></thead>
+  <thead><tr><th scope="col">Qty</th><th scope="col">Part</th>{% unless maker %}<th scope="col">Why this part</th>{% endunless %}<th scope="col">Est. price each</th><th scope="col">Buy</th></tr></thead>
   <tbody>
     {% for it in g.items %}
     {%- if it.price -%}{%- assign line = it.price | times: it.qty -%}{%- assign total = total | plus: line -%}{%- else -%}{%- assign missing = missing | plus: 1 -%}{%- endif -%}
     <tr>
       <td data-label="Qty">{{ it.qty }}</td>
       <th scope="row">{{ it.part }} {% include project/status.html status=it.status %}</th>
-      <td>{{ it.why }}</td>
+      {% unless maker %}<td>{{ it.why }}</td>{% endunless %}
       <td data-label="Each">{% if it.price %}${{ it.price }}{% else %}<span class="proj-muted">not priced yet</span>{% endif %}</td>
       <td>{% for l in it.links %}{% if l.url != "" %}<a href="{{ l.url }}" rel="{% if l.affiliate %}sponsored {% endif %}noopener">{{ l.label }}</a> {% endif %}{% endfor %}</td>
     </tr>

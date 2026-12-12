@@ -6,7 +6,7 @@
     <h4><span class="proj-num">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }} //</span> {{ s.title }}</h4>
     {% if s.image %}<div class="proj-plate">{% include project/figure.html name=s.image alt=s.alt sizes="(min-width: 700px) 600px, calc(100vw - 80px)" %}</div>{% endif %}
     <p class="proj-tools">Parts: {{ s.parts }}{% if s.time %} · Time: {{ s.time }}{% endif %}</p>
-    <p>{{ s.why }}{% if s.link %} <a href="{{ s.link }}">Go to Software</a>.{% endif %}</p>
+    <p>{% if maker and s.maker %}{{ s.maker }}{% else %}{{ s.why }}{% endif %}{% if s.link %} <a href="{{ s.link }}">Go to Software</a>.{% endif %}</p>
     {% if s.check %}<p class="proj-check">// being checked: {{ s.check }}</p>{% endif %}
     {% if s.safety %}<p class="proj-safety"><strong>Safety.</strong> {{ s.safety }}</p>{% endif %}
   </li>

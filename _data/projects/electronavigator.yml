@@ -7,7 +7,25 @@ lead: >-
   A one-handed Linux computer you can build yourself, with no soldering. A Raspberry Pi,
   a square screen, a thumb keyboard and a battery in a 3D-printed shell, with screw-on
   modules for radios, sound and sensors.
+lead_maker: >-
+  Pi 4B in a 107 × 170 × 36 mm printed shell: 4″ 720 × 720 HDMI touch panel, a QMK thumb
+  keyboard over USB and a PiSugar 3 Plus on pogo pins, so the 40-pin header stays free.
+  Debian 13 with i3 and no desktop environment. The header runs by ribbon to screw-on side
+  modules; LoRa/Meshtastic is the first. No soldering.
 updated: "2026-12-08"
+
+# The /cyberdeck/ landing page asks who is reading, then sends them to /students/ or /makers/
+choose:
+  lead: "A one-handed Linux computer in a 3D-printed shell, with screw-on modules for radios, sound and sensors."
+  question: "Who's building?"
+  student:
+    tag: "Beginner guide"
+    title: "I'm new to this"
+    text: "First Raspberry Pi or first time in Linux. Every part and step explains why. Made for students and classes."
+  maker:
+    tag: "Build notes"
+    title: "I know Linux and the Pi"
+    text: "Parts, GPIO map, config and the gotchas, without the walkthrough."
 software_repo: ""   # set to the public repo URL to show a link
 
 hero:
@@ -126,7 +144,7 @@ gallery:
   - { image: in-orbit, fig: "FIG. ∞", caption: "Extended range test. Signal held. (Not really. This is an edited picture. Our goblin has not been to space. Yet.)", alt: "Edited joke picture: the deck held up in front of a space station window with Earth outside" }
 
 before_you_start:
-  - { label: Skills, value: "Following steps, using a screwdriver, typing commands. No soldering of wires." }
+  - { label: Skills, student_only: true, value: "Following steps, using a screwdriver, typing commands. No soldering of wires." }
   - { label: Tools, value: "M2.5 driver, a 3D printer or print service, and a computer with Raspberry Pi Imager." }
   - { label: Inserts, value: "The case takes heat-set inserts. They are pressed in with a hot soldering iron or an insert tool." }
   - { label: Time and difficulty, value: "Not timed yet." }
@@ -173,15 +191,15 @@ print_files:   # add "file: /assets/files/electronavigator/NAME.stl" to show a d
 steps_note: "This is a first draft of the build order. Steps marked \"being checked\" still need to be confirmed on the real deck."
 steps:   # optional per step: image, alt, time, check, safety
   - { title: "Print both case halves", parts: "Case files, filament", why: "Everything else mounts inside them.", check: "The case split and lap joint are not final." }
-  - { title: "Flash the card", parts: "microSD card, a computer", why: "Raspberry Pi Imager writes Raspberry Pi OS Lite (64-bit, Debian 13) and sets your hostname, user, SSH and Wi-Fi before first boot." }
-  - { title: "Seat the PiSugar under the Pi and connect its battery", parts: "Pi, PiSugar 3 Plus", why: "Its spring pins touch pads under the Pi, so no wires and no GPIO." }
-  - { title: "Fit the stacking header and the fan", parts: "90° header, 30 mm fan", why: "Air over the heatsink keeps a closed case cooler." }
+  - { title: "Flash the card", parts: "microSD card, a computer", why: "Raspberry Pi Imager writes Raspberry Pi OS Lite (64-bit, Debian 13) and sets your hostname, user, SSH and Wi-Fi before first boot.", maker: "Pi OS Lite 64-bit (Debian 13). Preset hostname, user, SSH and Wi-Fi in Imager; the deck is headless until X is set up." }
+  - { title: "Seat the PiSugar under the Pi and connect its battery", parts: "Pi, PiSugar 3 Plus", why: "Its spring pins touch pads under the Pi, so no wires and no GPIO.", maker: "Pogo pins to the pads under the Pi. Talks over I²C (0x57, 0x68); no header pins used." }
+  - { title: "Fit the stacking header and the fan", parts: "90° header, 30 mm fan", why: "Air over the heatsink keeps a closed case cooler.", maker: "Fan on the header's 5 V and GND; the stacking header leaves every pin available to modules." }
   - { title: "Mount the screen and run the HDMI ribbon", parts: "Display, standoffs, HDMI adapters, offset plate", why: "The offset plate gives the two 90° adapters room." }
   - { title: "Connect screen and keyboard", parts: "2 flat USB-C cables, 2 USB-A adapters", why: "Flat, right-angle ends are what let the cables fold into the case." }
   - { title: "Close the case", parts: "Both halves, screws", why: "The split is planned to sit between the two rows of ears.", check: "Case split, power button pins, screw count and order." }
-  - { title: "First boot and software setup", parts: "Charged deck, Wi-Fi", why: "Do this before adding modules, so any fault is easier to find. Commands are in the Software section.", link: "#software" }
+  - { title: "First boot and software setup", parts: "Charged deck, Wi-Fi", why: "Do this before adding modules, so any fault is easier to find. Commands are in the Software section.", maker: "Get X, rotation and touch right before adding modules.", link: "#software" }
   - { title: "Add the LoRa module", parts: "Bonnet, pigtail, antenna, ribbon, module case, M2.5 × 20 screw", why: "Bonnet into its box, pigtail to the SMA hole, antenna on, ribbon to the GPIO, then screw it between a pair of ears. Shut down fully, PiSugar too, before plugging the ribbon in.", safety: "Never start meshtasticd or transmit without the antenna attached. Do not unplug the small uFL connector more than you must: it is rated for about 30 connections." }
-  - { title: "Check everything", parts: "Your thumbs", why: "Battery shows in the status bar, touch lands where you tap, and the keyboard backlight works." }
+  - { title: "Check everything", parts: "Your thumbs", why: "Battery shows in the status bar, touch lands where you tap, and the keyboard backlight works.", maker: "Battery in i3status, touch matrix matches rotation, keyboard backlight on." }
 
 software:
   intro: "The deck's own rebuild script is not public yet, so these are the main steps by hand. They are taken from that script."

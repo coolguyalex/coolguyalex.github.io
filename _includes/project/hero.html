@@ -2,10 +2,16 @@
   <div class="proj-hero-copy">
     {% if p.eyebrow %}<p class="proj-eyebrow">{{ p.eyebrow }}</p>{% endif %}
     <h1>{{ p.title }}</h1>
-    <p class="proj-lead">{{ p.lead }}</p>
+    <p class="proj-lead">{% if maker and p.lead_maker %}{{ p.lead_maker }}{% else %}{{ p.lead }}{% endif %}</p>
     <p class="proj-actions">
+      {% if maker %}
+      {% if p.bom %}<a class="proj-button" href="#parts">Parts</a>{% endif %}
+      {% if p.modules.gpio %}<a class="proj-button proj-button--ghost" href="#gpio">GPIO map</a>{% endif %}
+      {% if p.software %}<a class="proj-button proj-button--ghost" href="#software">Config</a>{% endif %}
+      {% else %}
       {% if p.steps or p.bom %}<a class="proj-button" href="#build">Build one</a>{% endif %}
       {% if p.capabilities %}<a class="proj-button proj-button--ghost" href="#capabilities">What it does</a>{% endif %}
+      {% endif %}
     </p>
   </div>
   {% if p.hero.image %}

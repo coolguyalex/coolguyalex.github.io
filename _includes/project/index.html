@@ -2,8 +2,9 @@
   <ul>
     {% if p.capabilities %}<li><a href="#capabilities">Capabilities</a></li>{% endif %}
     {% if p.modules %}<li><a href="#modules">Modules</a></li>{% endif %}
-    {% if p.gallery %}<li><a href="#gallery">Field log</a></li>{% endif %}
+    {% unless maker %}{% if p.gallery %}<li><a href="#gallery">Field log</a></li>{% endif %}{% endunless %}
     {% if p.bom or p.steps %}<li><a href="#build">Build</a></li>{% endif %}
+    {% if maker %}{% if p.software %}<li><a href="#software">Config</a></li>{% endif %}{% if p.gallery %}<li><a href="#gallery">Photos</a></li>{% endif %}{% endif %}
     {% if p.notes %}<li><a href="#notes">Notes</a></li>{% endif %}
   </ul>
 </nav>

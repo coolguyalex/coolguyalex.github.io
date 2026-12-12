@@ -2,19 +2,27 @@
 layout: default
 ---
 {%- assign p = site.data.projects[page.project] -%}
+{%- comment -%} audience: "student" (default, explains everything) or "maker" (terse, technical first) {%- endcomment -%}
+{%- assign maker = false -%}{%- if page.audience == "maker" -%}{%- assign maker = true -%}{%- endif -%}
 <article class="proj">
+  {% if page.audience %}{% include project/audience-switch.html %}{% endif %}
   {% include project/hero.html %}
   {% include project/index.html %}
-  {% if p.capabilities %}{% include project/capabilities.html %}{% endif %}
-  {% if p.modules %}{% include project/modules.html %}{% endif %}
-  {% if p.gallery %}{% include project/gallery.html %}{% endif %}
+  {% if maker %}
+    {% if p.capabilities %}{% include project/capabilities-compact.html %}{% endif %}
+    {% if p.modules %}{% include project/modules.html %}{% endif %}
+  {% else %}
+    {% if p.capabilities %}{% include project/capabilities.html %}{% endif %}
+    {% if p.modules %}{% include project/modules.html %}{% endif %}
+    {% if p.gallery %}{% include project/gallery.html %}{% endif %}
+  {% endif %}
   {% if p.bom or p.steps or p.software %}
   <section id="build" class="proj-section">
     <p class="proj-eyebrow">Build guide</p>
     <h2>Build one</h2>
     {% if p.before_you_start %}
     <dl class="proj-facts">
-      {% for f in p.before_you_start %}<div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>{% endfor %}
+      {% for f in p.before_you_start %}{% if maker and f.student_only %}{% continue %}{% endif %}<div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>{% endfor %}
     </dl>
     {% endif %}
     {% if p.bom %}{% include project/bom.html %}{% endif %}
@@ -23,6 +31,7 @@ layout: default
     {% if p.software %}{% include project/software.html %}{% endif %}
   </section>
   {% endif %}
+  {% if maker and p.gallery %}{% include project/gallery.html %}{% endif %}
   {% if p.plates %}{% include project/plates.html %}{% endif %}
   {% if p.exploded %}{% include project/exploded.html %}{% endif %}
   {% if p.notes %}{% include project/notes.html %}{% endif %}
